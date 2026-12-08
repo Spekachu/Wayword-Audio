@@ -21,7 +21,7 @@ VOICES = {
     'fr': 'fr-FR-DeniseNeural',
     'es': 'es-ES-ElviraNeural',
     'it': 'it-IT-ElsaNeural',
-    'pt': 'pt-PT-RaquelNeural',
+    'pt': 'pt-PT-DuarteNeural',
 }
 
 PARENS_RE = re.compile(r'\s*\([^)]*\)')
@@ -56,7 +56,7 @@ async def synth_one(
         for attempt in range(1, 6):
             try:
                 comm = edge_tts.Communicate(text=text, voice=voice)
-                await comm.save(tmp_path)
+                await asyncio.wait_for(comm.save(tmp_path), timeout=15)
                 if os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 200:
                     os.replace(tmp_path, out_path)
                     stats['done'] += 1
