@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Resumable async Neural TTS generator for Word Wanderer using Microsoft Edge Neural voices.
-Reads Word-Wanderer/client/src/data/words.json and writes:
+Resumable async Neural TTS generator for Wayword using Microsoft Edge Neural voices.
+Reads Wayword/client/src/data/words.json and writes:
   audio/{lang}/w/{word_id}.mp3   (word / expression)
   audio/{lang}/ex/{word_id}.mp3  (contextual example sentence)
 """
@@ -135,11 +135,11 @@ async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         '--words',
-        default='/home/antigravity/Spekachu/Word-Wanderer/client/src/data/words.json',
+        default='/home/antigravity/Spekachu/Wayword/client/src/data/words.json',
     )
     parser.add_argument(
         '--out',
-        default='/home/antigravity/Spekachu/Word-Wanderer-Audio',
+        default='/home/antigravity/Spekachu/Wayword-Audio',
     )
     parser.add_argument(
         '--langs',
