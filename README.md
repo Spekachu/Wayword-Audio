@@ -4,17 +4,17 @@ Static Neural TTS MP3 audio CDN for [Wayword](https://waywordatlas.com/), hosted
 
 ## Contents
 
-**42,532 MP3 clips** (3,038 words + 3,038 contextual example sentences × 7 languages):
+**45,808 MP3 clips** (3,272 words + 3,272 contextual example sentences × 7 languages):
 
 | Language | Code | Neural Voice | Clips |
 | :--- | :---: | :--- | ---: |
-| English | `en` | `en-US-JennyNeural` | 6,076 |
-| German | `de` | `de-DE-KatjaNeural` | 6,076 |
-| French | `fr` | `fr-FR-DeniseNeural` | 6,076 |
-| Spanish | `es` | `es-ES-ElviraNeural` | 6,076 |
-| Italian | `it` | `it-IT-ElsaNeural` | 6,076 |
-| Portuguese | `pt` | `pt-PT-DuarteNeural` | 6,076 |
-| Japanese | `ja` | `ja-JP-NanamiNeural` | 6,076 |
+| English | `en` | `en-US-JennyNeural` | 6,544 |
+| German | `de` | `de-DE-KatjaNeural` | 6,544 |
+| French | `fr` | `fr-FR-DeniseNeural` | 6,544 |
+| Spanish | `es` | `es-ES-ElviraNeural` | 6,544 |
+| Italian | `it` | `it-IT-ElsaNeural` | 6,544 |
+| Portuguese | `pt` | `pt-PT-DuarteNeural` | 6,544 |
+| Japanese | `ja` | `ja-JP-NanamiNeural` | 6,544 |
 
 ## URL Layout
 
@@ -27,5 +27,10 @@ Static Neural TTS MP3 audio CDN for [Wayword](https://waywordatlas.com/), hosted
 
 ```bash
 pip install edge-tts
+# Full resumable pass
 python3 generate_audio.py --langs ja de en fr es it pt --concurrency 24
+# Only generate a new vocab wave
+python3 generate_audio.py --min-id 3231 --concurrency 24
+# Only regenerate specific edited IDs (delete old MP3s first)
+python3 generate_audio.py --langs de --ids 2757,2831,2839,2917
 ```

@@ -146,11 +146,32 @@ async def main():
         nargs='+',
         default=['ja', 'de', 'en', 'fr', 'es', 'it', 'pt'],
     )
+    parser.add_argument(
+        '--ids',
+        default=None,
+        help='Comma-separated word_ids to process (e.g. --ids 169,170,3105)',
+    )
+    parser.add_argument(
+        '--min-id',
+        type=int,
+        default=None,
+        help='Only process words with word_id >= MIN_ID (e.g. --min-id 3231)',
+    )
     parser.add_argument('--concurrency', type=int, default=24)
     args = parser.parse_args()
 
     with open(args.words, 'r', encoding='utf-8') as f:
         words = json.load(f)
+
+    if args.ids:
+        wanted = {int(tok.strip()) for tok in args.ids.split(',') if tok.strip()}
+        words = [w for w in words if w.get('word_id') in wanted]
+    if args.min_id is not None:
+        words = [w for w in words if int(w.get('word_id', 0)) >= args.min_id]
+
+    if not words:
+        print('No matching words found for the given filter.', file=sys.stderr)
+        sys.exit(1)
 
     total_failures = 0
     for lang in args.langs:
